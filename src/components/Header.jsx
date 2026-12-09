@@ -1,5 +1,5 @@
-import { Link, NavLink } from "react-router-dom";
-import { useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
 import { useLang } from "../hooks/useLang.jsx";
 import { useTheme } from "../hooks/useTheme.jsx";
 import { useScrolled } from "../hooks/useScrolled.js";
@@ -19,9 +19,36 @@ export default function Header() {
   const { isDark, toggle: toggleTheme } = useTheme();
   const scrolled = useScrolled(10);
   const [open, setOpen] = useState(false);
+  const headerRef = useRef(null);
+  const { pathname } = useLocation();
+
+  // The menu closes on its own: a scroll, a route change, Escape, or a tap
+  // outside it. Nothing is locked behind it, so there is nothing to unlock.
+  useEffect(() => {
+    if (!open) return;
+    const close = () => setOpen(false);
+    const onKey = (e) => {
+      if (e.key === "Escape") close();
+    };
+    const onDown = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) close();
+    };
+    window.addEventListener("scroll", close, { passive: true });
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      window.removeEventListener("scroll", close);
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   return (
-    <header className={`header ${scrolled ? "is-scrolled" : ""}`}>
+    <header className={`header ${scrolled ? "is-scrolled" : ""}`} ref={headerRef}>
       <div className="container header__inner">
         <Link to="/" className="header__brand" onClick={() => setOpen(false)}>
           <img src={images.logo} alt="" width="34" height="34" />
