@@ -13,7 +13,8 @@ function Stat({ value, label, active }) {
 }
 
 export default function Stats({ items }) {
-  const [ref, visible] = useReveal({ threshold: 0.35 });
+  // any part of the row counts, so a stat half in view is never sitting at zero
+  const [ref, visible] = useReveal({ threshold: 0 });
   return (
     <ul className="stats" ref={ref}>
       {items.map((s) => (
