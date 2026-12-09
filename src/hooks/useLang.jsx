@@ -11,13 +11,16 @@ export function LangProvider({ children }) {
     return window.localStorage.getItem(STORE_KEY) || "ar";
   });
 
+  // A detail page sets its own title; null means the site's base title.
+  const [pageTitle, setPageTitle] = useState(null);
+
   useEffect(() => {
     const dir = lang === "ar" ? "rtl" : "ltr";
     document.documentElement.lang = lang;
     document.documentElement.dir = dir;
-    document.title = (lang === "ar" ? ar : en).meta.title;
+    document.title = pageTitle || (lang === "ar" ? ar : en).meta.title;
     window.localStorage.setItem(STORE_KEY, lang);
-  }, [lang]);
+  }, [lang, pageTitle]);
 
   const value = useMemo(
     () => ({
@@ -25,9 +28,11 @@ export function LangProvider({ children }) {
       dir: lang === "ar" ? "rtl" : "ltr",
       isAr: lang === "ar",
       t: lang === "ar" ? ar : en,
+      pageTitle,
+      setPageTitle,
       toggle: () => setLang((l) => (l === "ar" ? "en" : "ar")),
     }),
-    [lang]
+    [lang, pageTitle]
   );
 
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>;

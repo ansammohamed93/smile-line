@@ -55,7 +55,9 @@
 .header__link.is-active { color: var(--primary); }
 .header__link.is-active::after { transform: scaleX(1); }
 
-.header__nav .header__nav .header__nav-cta { display: none; }
+/* One booking button on a desktop, the one at the edge of the header. The copy
+   inside the nav belongs to the drawer only. */
+.header__nav .header__nav-cta { display: none; }
 .header__lang-short { display: none; }
 
 .header__tools { display: flex; align-items: center; gap: 8px; }

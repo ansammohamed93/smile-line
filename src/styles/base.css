@@ -124,11 +124,10 @@ button { font: inherit; color: inherit; }
 .drawline { display: block; color: var(--primary); }
 .drawline svg { display: block; height: auto; overflow: visible; }
 .drawline path {
-  stroke-dasharray: 120;
-  stroke-dashoffset: 120;
+  /* The dash length is set on the element itself, measured from its rendered
+     width; see DrawLine.jsx. */
   transition: stroke-dashoffset 1.1s var(--ease);
 }
-.drawline.is-drawn path { stroke-dashoffset: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

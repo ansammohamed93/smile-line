@@ -41,7 +41,7 @@ export default function Footer() {
             {t.contact.hours.map((h) => (
               <li key={h.days}>
                 <span>{h.days}</span>
-                <strong dir="ltr">{h.time}</strong>
+                <strong dir="auto">{h.time}</strong>
               </li>
             ))}
           </ul>

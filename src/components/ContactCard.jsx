@@ -23,7 +23,7 @@ export default function ContactCard() {
             {c.hours.map((h) => (
               <span key={h.days} className="contactcard__hours">
                 <span>{h.days}</span>
-                <strong dir="ltr">{h.time}</strong>
+                <strong dir="auto">{h.time}</strong>
               </span>
             ))}
           </dd>

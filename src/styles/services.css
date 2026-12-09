@@ -13,6 +13,21 @@
   transition: transform .25s var(--ease), border-color .25s var(--ease);
 }
 .service:hover { transform: translateY(-3px); border-color: var(--primary); }
+.service:focus-within { border-color: var(--primary); box-shadow: var(--ring); }
+.service__link { display: grid; height: 100%; }
+.service__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-block-start: 12px;
+  font-size: .82rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.service__more span { transition: transform .2s var(--ease); }
+.service:hover .service__more span { transform: translateX(-4px); }
+[dir="rtl"] .service__more span { transform: scaleX(-1); }
+[dir="rtl"] .service:hover .service__more span { transform: scaleX(-1) translateX(4px); }
 .service h3 { margin: 12px 0 6px; font-family: var(--font-display); font-size: 1.08rem; }
 .service p { margin: 0; font-size: .9rem; color: var(--text-soft); }
 .service__icon {

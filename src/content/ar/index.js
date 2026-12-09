@@ -2,6 +2,7 @@ import { common } from "./common.js";
 import { nav } from "./nav.js";
 import { hero } from "./hero.js";
 import { services } from "./services.js";
+import { treatments } from "./treatments.js";
 import { about } from "./about.js";
 import { doctors } from "./doctors.js";
 import { testimonials } from "./testimonials.js";
@@ -14,6 +15,7 @@ export const copy = {
   nav,
   hero,
   services,
+  treatments,
   about,
   doctors,
   testimonials,

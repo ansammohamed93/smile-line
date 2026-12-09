@@ -13,6 +13,7 @@
 .contactcard dl { margin: 0; display: grid; gap: 16px; }
 .contactcard dt { font-size: .78rem; font-weight: 700; color: var(--primary); }
 .contactcard dd { margin: 4px 0 0; font-size: .95rem; }
+.contactcard__hours strong { white-space: nowrap; }
 .contactcard__hours { display: flex; gap: 10px; font-size: .9rem; }
 .contactcard__hours strong { color: var(--text); }
 .contactcard__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: var(--space-5); }
