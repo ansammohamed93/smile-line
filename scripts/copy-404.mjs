@@ -5,7 +5,7 @@
 // path with a 200 and the app boots straight into the route.
 import { copyFileSync, mkdirSync } from "node:fs";
 
-const routes = ["services", "about", "testimonials", "contact"];
+const routes = ["services", "about", "reviews", "testimonials", "contact"];
 
 // Detail routes, one directory per item. Add the slug here when a detail page
 // is added to the content file.

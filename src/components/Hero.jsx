@@ -59,8 +59,6 @@ export default function Hero({ images }) {
           </a>
         </div>
 
-        <Stats items={h.stats} />
-
         <div className="hero__band" ref={bandRef}>
           <BeforeAfter
             before={images.before}
@@ -71,6 +69,10 @@ export default function Hero({ images }) {
           />
         </div>
         <p className="hero__band-caption">{h.bandCaption}</p>
+
+        <div className="hero__stats">
+          <Stats items={h.stats} />
+        </div>
       </div>
     </section>
   );

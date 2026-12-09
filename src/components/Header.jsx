@@ -10,7 +10,7 @@ const ROUTES = [
   ["home", "/"],
   ["services", "/services"],
   ["about", "/about"],
-  ["testimonials", "/testimonials"],
+  ["testimonials", "/reviews"],
   ["contact", "/contact"],
 ];
 
@@ -76,8 +76,9 @@ export default function Header() {
         </nav>
 
         <div className="header__tools">
-          <button type="button" className="header__icon" onClick={toggle} aria-label={t.common.langLabel}>
-            {t.common.langLabel}
+          <button type="button" className="header__icon header__icon--lang" onClick={toggle} aria-label={t.common.langLabel}>
+            <span className="header__lang-full">{t.common.langLabel}</span>
+            <span className="header__lang-short">{isAr ? "EN" : "ع"}</span>
           </button>
           <button
             type="button"
