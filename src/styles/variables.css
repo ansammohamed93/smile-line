@@ -1,0 +1,70 @@
+/* Palette, spacing and type scale. Change a value here and the whole site
+   follows; nothing else hard-codes a colour. */
+:root {
+  color-scheme: light;
+
+  --font-body: "Cairo", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Tajawal", "Cairo", system-ui, sans-serif;
+
+  /* mint reads as clinical calm: clean, cool, not cold */
+  --bg: #f4faf9;
+  --bg-alt: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #e9f5f3;
+  --surface-3: #daeeeb;
+  --text: #07262a;
+  --text-soft: #4b6a68;
+  --border: #dbebe8;
+  --primary: #0c8175;
+  --primary-dark: #066258;
+  --primary-soft: #dbf2ee;
+  --on-primary: #ffffff;
+  --accent: #cf9440;
+  --accent-soft: #fbeed8;
+  --star: #dda44a;
+  --shadow-sm: 0 8px 20px -16px rgba(7, 38, 42, .35);
+  --shadow-md: 0 26px 60px -40px rgba(7, 38, 42, .45);
+  --ring: 0 0 0 4px rgba(12, 129, 117, .16);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 18px;
+  --space-5: 26px;
+  --space-6: 38px;
+  --space-7: 56px;
+  --space-8: 82px;
+
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 22px;
+  --radius-lg: 32px;
+  --pill: 999px;
+
+  --container: 1160px;
+  --gutter: clamp(18px, 4vw, 40px);
+  --header-h: 78px;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #061a1c;
+  --bg-alt: #082225;
+  --surface: #0c272a;
+  --surface-2: #103134;
+  --surface-3: #153c40;
+  --text: #e9f4f2;
+  --text-soft: #a2bab6;
+  --border: #1c3a3d;
+  --primary: #41c9b4;
+  --primary-dark: #2ea794;
+  --primary-soft: rgba(65, 201, 180, .14);
+  --on-primary: #04231f;
+  --accent: #e9bb72;
+  --accent-soft: rgba(233, 187, 114, .14);
+  --star: #f0be63;
+  --shadow-sm: 0 8px 22px -16px rgba(0, 0, 0, .9);
+  --shadow-md: 0 30px 70px -40px rgba(0, 0, 0, .95);
+  --ring: 0 0 0 4px rgba(65, 201, 180, .22);
+}

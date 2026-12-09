@@ -1,0 +1,20 @@
+/* Contact block, used on the home page and its own page. */
+.contact-home { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(22px, 4vw, 48px); align-items: start; }
+.contact-home h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin-block-start: var(--space-3); }
+
+.contactcard {
+  max-width: 520px;
+  padding: clamp(20px, 2.6vw, 30px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.contactcard dl { margin: 0; display: grid; gap: 16px; }
+.contactcard dt { font-size: .78rem; font-weight: 700; color: var(--primary); }
+.contactcard dd { margin: 4px 0 0; font-size: .95rem; }
+.contactcard__hours { display: flex; gap: 10px; font-size: .9rem; }
+.contactcard__hours strong { color: var(--text); }
+.contactcard__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: var(--space-5); }
+
+@media (max-width: 820px) { .contact-home { grid-template-columns: 1fr; } }

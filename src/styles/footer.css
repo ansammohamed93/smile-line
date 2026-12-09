@@ -1,0 +1,22 @@
+/* Footer: four columns, then the credit line. */
+.footer { padding-block: clamp(40px, 5vw, 64px) var(--space-5); background: var(--bg-alt); border-block-start: 1px solid var(--border); }
+.footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 1fr; gap: clamp(20px, 3vw, 40px); }
+.footer__col h3 { margin: 0 0 10px; font-size: .82rem; color: var(--text-soft); }
+.footer__col--brand strong { font-family: var(--font-display); font-size: 1.1rem; }
+.footer__col p { margin: 8px 0 0; font-size: .88rem; color: var(--text-soft); }
+.footer__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .88rem; }
+.footer__col li { display: flex; justify-content: space-between; gap: 10px; }
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-start: var(--space-6);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--border);
+  font-size: .78rem;
+  color: var(--text-soft);
+}
+
+@media (max-width: 860px) { .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .footer__grid { grid-template-columns: 1fr; } }

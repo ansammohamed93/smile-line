@@ -1,0 +1,27 @@
+/* Patient quotes. */
+.quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(14px, 2vw, 22px); }
+.quote {
+  height: 100%;
+  margin: 0;
+  padding: clamp(18px, 2.4vw, 26px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.quote__stars { color: var(--star); letter-spacing: 2px; font-size: .9rem; }
+.quote blockquote { margin: 12px 0 18px; font-size: .94rem; line-height: 1.85; }
+.quote figcaption { display: flex; align-items: center; gap: 10px; }
+.quote__avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: 50%;
+}
+.quote figcaption strong { display: block; font-size: .9rem; }
+.quote figcaption small { font-size: .76rem; color: var(--text-soft); }
