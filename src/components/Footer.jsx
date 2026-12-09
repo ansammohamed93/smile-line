@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useLang } from "../hooks/useLang.jsx";
+import ContactIcons from "./ContactIcons.jsx";
 import { contact } from "../content/contact-info.js";
 import "../styles/footer.css";
 
@@ -28,11 +29,8 @@ export default function Footer() {
 
         <div className="footer__col">
           <h3>{f.contactTitle}</h3>
-          <ul>
-            <li>{isAr ? contact.address : contact.addressEn}</li>
-            <li><a href={contact.phoneHref} dir="ltr">{contact.phone}</a></li>
-            <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-          </ul>
+          <ContactIcons tone="ink" />
+          <p className="footer__city">{isAr ? contact.address : contact.addressEn}</p>
         </div>
 
         <div className="footer__col">

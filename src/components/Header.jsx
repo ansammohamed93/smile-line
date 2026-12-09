@@ -23,7 +23,7 @@ export default function Header() {
   const { pathname } = useLocation();
 
   // The menu closes on its own: a scroll, a route change, Escape, or a tap
-  // outside it. Nothing is locked behind it, so there is nothing to unlock.
+  // outside it. It holds no hidden step, so closing it costs nothing.
   useEffect(() => {
     if (!open) return;
     const close = () => setOpen(false);

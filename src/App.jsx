@@ -8,6 +8,7 @@ import Services from "./pages/Services.jsx";
 import About from "./pages/About.jsx";
 import Testimonials from "./pages/Testimonials.jsx";
 import Contact from "./pages/Contact.jsx";
+import Treatment from "./pages/Treatment.jsx";
 import { useLang } from "./hooks/useLang.jsx";
 
 export default function App() {
@@ -19,6 +20,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/services/:slug" element={<Treatment />} />
           <Route path="/about" element={<About />} />
           <Route path="/reviews" element={<Testimonials />} />
           <Route path="/testimonials" element={<Navigate to="/reviews" replace />} />

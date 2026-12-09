@@ -24,3 +24,35 @@
 }
 
 @media (max-width: 820px) { .contact-home { grid-template-columns: 1fr; } }
+
+.conticons {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.1rem 0;
+}
+
+.conticons__btn {
+  width: 2.9rem;
+  height: 2.9rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.16));
+  color: var(--ink, inherit);
+  border-radius: 999px;
+  transition: background 0.2s var(--ease, ease), color 0.2s var(--ease, ease), border-color 0.2s var(--ease, ease);
+}
+
+.conticons__btn:hover {
+  background: var(--accent, #24308c);
+  border-color: var(--accent, #24308c);
+  color: #fff;
+}
+
+.conticons--ink .conticons__btn {
+  border-color: rgba(255, 255, 255, 0.28);
+  color: inherit;
+}
+
+.contactcard__lead {
+  max-width: 34rem;
+}

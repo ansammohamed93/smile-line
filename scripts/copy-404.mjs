@@ -9,7 +9,16 @@ const routes = ["services", "about", "reviews", "testimonials", "contact"];
 
 // Detail routes, one directory per item. Add the slug here when a detail page
 // is added to the content file.
-const detailRoutes = [];
+const detailRoutes = [
+  "services/orthodontics",
+  "services/implants",
+  "services/whitening",
+  "services/veneers",
+  "services/root-canals",
+  "services/cleaning",
+  "services/childrens-dentistry",
+  "services/gum-treatment",
+];
 
 for (const route of [...routes, ...detailRoutes]) {
   mkdirSync(`docs/${route}`, { recursive: true });
