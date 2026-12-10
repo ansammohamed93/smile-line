@@ -8,7 +8,7 @@ export const about = {
     {
       icon: "shield",
       title: "Clinical-grade sterilisation",
-      text: "Single-use instruments per patient and sterilisation in certified autoclaves."
+      text: "Single-use instruments per patient and sterilisation in autoclaves."
     },
     {
       icon: "device",

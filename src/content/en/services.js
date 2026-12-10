@@ -13,7 +13,7 @@ export const services = {
       icon: "implant",
       slug: "implants",
       title: "Dental implants",
-      text: "Immediate implants with certified fixtures, replacing missing teeth in fewer visits."
+      text: "Immediate implants, replacing missing teeth in fewer visits."
     },
     {
       icon: "sparkle",

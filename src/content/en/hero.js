@@ -1,5 +1,5 @@
 export const hero = {
-  badge: "Accredited clinic in Alexandria",
+  badge: "A dental clinic in Alexandria",
   title: "A smile you can trust,",
   titleAccent: "from the first visit",
   text: "A specialist team, modern digital equipment and painless treatment. From your first check-up to your last session, we are with you at every step.",
