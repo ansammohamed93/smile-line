@@ -22,7 +22,7 @@ export default function Footer() {
           <ul>
             <li><Link to="/services">{t.nav.services}</Link></li>
             <li><Link to="/about">{t.nav.about}</Link></li>
-            <li><Link to="/testimonials">{t.nav.testimonials}</Link></li>
+            <li><Link to="/reviews">{t.nav.testimonials}</Link></li>
             <li><Link to="/contact">{t.nav.contact}</Link></li>
           </ul>
         </div>
