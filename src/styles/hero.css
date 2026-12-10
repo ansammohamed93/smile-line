@@ -30,7 +30,6 @@
   color: var(--text-soft);
   text-align: center;
 }
-.hero__stats { width: 100%; order: 3; }
 .hero__band { order: 2; width: 100%; margin-block-start: clamp(26px, 3.4vw, 44px); transform: translateY(var(--band-y, 0px)); transition: transform .1s linear; }
 
 @media (max-width: 560px) {
@@ -39,7 +38,7 @@
 }
 @media (min-width: 720px) {
   /* numbers above the photo, as approved on the desktop layout */
-  .hero__stats { order: 2; margin-block-start: clamp(20px, 2.6vw, 30px); }
+  
   .hero__band { order: 3; }
 }
 @media (prefers-reduced-motion: reduce) {

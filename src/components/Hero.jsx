@@ -70,9 +70,6 @@ export default function Hero({ images }) {
         </div>
         <p className="hero__band-caption">{h.bandCaption}</p>
 
-        <div className="hero__stats">
-          <Stats items={h.stats} />
-        </div>
       </div>
     </section>
   );

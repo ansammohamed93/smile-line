@@ -10,22 +10,4 @@ export const hero = {
   ratingLabel: "تقييم المرضى على جوجل",
   cardTitle: "مواعيد متاحة النهاردة",
   cardText: "آخر ميعاد للحجز الساعة 8:30 مساءً",
-  stats: [
-    {
-      value: "12+",
-      label: "سنة خبرة"
-    },
-    {
-      value: "4,500+",
-      label: "مريض"
-    },
-    {
-      value: "4.9",
-      label: "تقييم جوجل"
-    },
-    {
-      value: "8",
-      label: "تخصصات"
-    }
-  ]
 };
