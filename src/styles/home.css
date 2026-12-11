@@ -38,7 +38,11 @@
 .rail__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; margin-block-end: 34px; }
 .rail__title { font-size: clamp(2rem, 4.6vw, 3.4rem); margin-block-start: 10px; }
 .rail__lead { max-width: 34ch; color: var(--muted); font-size: .98rem; }
-.rail__track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 280px); gap: 18px; padding: 4px max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))) 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.rail__track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 280px); gap: 18px; padding-block: 4px 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.rail__track::before, .rail__track::after {
+  content: "";
+  width: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+}
 .rail__track::-webkit-scrollbar { display: none; }
 .card { scroll-snap-align: start; }
 .card__link { display: grid; gap: 14px; }
