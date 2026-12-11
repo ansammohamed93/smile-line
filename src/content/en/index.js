@@ -1,26 +1,93 @@
-import { common } from "./common.js";
-import { nav } from "./nav.js";
-import { hero } from "./hero.js";
-import { services } from "./services.js";
-import { treatments } from "./treatments.js";
-import { about } from "./about.js";
-import { doctors } from "./doctors.js";
-import { testimonials } from "./testimonials.js";
-import { contact } from "./contact.js";
-import { footer } from "./footer.js";
-import { booking } from "./booking.js";
+import { site } from "../site.js";
 
 export const copy = {
-  common,
-  nav,
-  hero,
-  services,
-  treatments,
-  about,
-  doctors,
-  testimonials,
-  contact,
-  footer,
-  booking,
-  meta: {"title": "Smile Line Dental Clinic | Alexandria"},
+  meta: { title: "Smile Line — Dental clinic" },
+  nav: { home: "Home", treatments: "Treatments", clinic: "Clinic", reviews: "Reviews", visit: "Visit" },
+  ui: { book: "Book", menu: "Treatments", more: "All treatments", open: "Open", theme: "Theme", lang: "العربية", skip: "Skip to content" },
+  hero: {
+    kicker: site.area.en,
+    title: "Smile Line",
+    line: "Teeth treated here, and seen.",
+    cta: "Book a visit",
+    ctaSecond: "Treatments",
+    scroll: "Scroll",
+    shots: ["The chair", "The hands", "The tools"],
+  },
+  treatments: {
+    eyebrow: "Treatments",
+    title: "What we do",
+    lead: "From cleaning to implants, one room.",
+    from: "From",
+    egp: "EGP",
+    minutes: "min",
+    open: "Open",
+    all: "All treatments",
+    sections: { prevent: "Prevent", restore: "Restore", cosmetic: "Cosmetic", align: "Align" },
+    items: {
+      hygiene: { name: "Clean and scale", blurb: "One visit, back to the real colour." },
+      whitening: { name: "Whitening", blurb: "In the chair, not at home." },
+      filling: { name: "Composite filling", blurb: "Tooth-coloured, invisible." },
+      root: { name: "Root canal", blurb: "Stop the pain, keep the tooth." },
+      braces: { name: "Braces", blurb: "Metal or clear, checked monthly." },
+      implant: { name: "Implant", blurb: "A new tooth set in bone." },
+      veneer: { name: "Veneers", blurb: "Thin porcelain, reshapes the smile." },
+      kids: { name: "Children", blurb: "A quiet visit, no fear." },
+    },
+  },
+  compare: {
+    eyebrow: "Before and after",
+    title: "Drag, and see",
+    lead: "A whitening case. Same light, same angle.",
+    before: "Before",
+    after: "After",
+    hint: "Drag the line",
+  },
+  clinic: {
+    eyebrow: "The clinic",
+    title: "One room, all of it",
+    lead: "Every instrument sterilised, light that shows the work.",
+    rooms: ["Treatment room", "Sterilisation", "Reception"],
+    more: "See the clinic",
+  },
+  steps: {
+    eyebrow: "First visit",
+    title: "Three steps",
+    items: [
+      { t: "We ask", d: "A short talk about pain or shape." },
+      { t: "We image", d: "A panorama in the clinic." },
+      { t: "We explain", d: "A plan and a price before we start." },
+    ],
+  },
+  feature: { eyebrow: "The difference", title: "We work under a microscope", lead: "Smaller detail, less drilling." },
+  reviews: {
+    eyebrow: "Reviews",
+    title: "People come back",
+    items: [
+      { q: "I was afraid of the root canal. It took one visit.", n: "Mena" },
+      { q: "They explained every step and its price first.", n: "Ahmed" },
+      { q: "My son walked into a dental clinic without crying.", n: "Salma" },
+    ],
+    role: "Patient",
+    all: "All reviews",
+  },
+  hours: { eyebrow: "Hours", title: site.hours.en, lead: site.closed.en, address: site.address.en, call: "Call" },
+  faq: {
+    eyebrow: "Questions",
+    title: "Before you come",
+    items: [
+      { q: "Do I need to book?", a: "Yes, on WhatsApp." },
+      { q: "Does whitening hurt?", a: "Mild sensitivity, a day or two." },
+      { q: "Do you take insurance?", a: "Ask us, we answer straight." },
+    ],
+  },
+  cta: { title: "Let's talk", lead: "Book on WhatsApp, we answer the same day.", button: "Book on WhatsApp" },
+  ticker: ["Cleaning", "Whitening", "Fillings", "Root canal", "Braces", "Implants", "Veneers", "Children"],
+  pages: {
+    treatments: { title: "Treatments", lead: "Everything we do, and where the price starts." },
+    clinic: { title: "The clinic", lead: "Rooms, sterilisation, reception." },
+    reviews: { title: "Reviews", lead: "Words from people who came." },
+    visit: { title: "Visit", lead: "Address, hours, phone." },
+  },
+  treatment: { what: "What it is", steps: "The visit", time: "Time", price: "Starts at", next: "Next", all: "All treatments" },
+  footer: { rights: "© 2026 Smile Line" },
 };

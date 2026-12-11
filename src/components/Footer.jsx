@@ -1,54 +1,35 @@
 import { Link } from "react-router-dom";
 import { useLang } from "../hooks/useLang.jsx";
-import ContactIcons from "./ContactIcons.jsx";
-import { contact } from "../content/contact-info.js";
-import "../styles/footer.css";
+import Contacts from "./Contacts.jsx";
+import { site } from "../content/site.js";
 
 export default function Footer() {
-  const { t, isAr } = useLang();
-  const f = t.footer;
-  const year = new Date().getFullYear();
-
+  const { t, lang } = useLang();
+  const links = [
+    ["/treatments", t.nav.treatments],
+    ["/clinic", t.nav.clinic],
+    ["/reviews", t.nav.reviews],
+    ["/visit", t.nav.visit],
+  ];
   return (
-    <footer className="footer">
-      <div className="container footer__grid">
-        <div className="footer__col footer__col--brand">
-          <strong>{isAr ? t.common.clinicName : t.common.clinicNameEn}</strong>
-          <p>{f.about}</p>
-        </div>
-
-        <div className="footer__col">
-          <h3>{f.linksTitle}</h3>
-          <ul>
-            <li><Link to="/services">{t.nav.services}</Link></li>
-            <li><Link to="/about">{t.nav.about}</Link></li>
-            <li><Link to="/reviews">{t.nav.testimonials}</Link></li>
-            <li><Link to="/contact">{t.nav.contact}</Link></li>
-          </ul>
-        </div>
-
-        <div className="footer__col">
-          <h3>{f.contactTitle}</h3>
-          <ContactIcons tone="ink" />
-          <p className="footer__city">{isAr ? contact.address : contact.addressEn}</p>
-        </div>
-
-        <div className="footer__col">
-          <h3>{f.hoursTitle}</h3>
-          <ul>
-            {t.contact.hours.map((h) => (
-              <li key={h.days}>
-                <span>{h.days}</span>
-                <strong dir="auto">{h.time}</strong>
-              </li>
+    <footer className="ft">
+      <div className="container ft__in">
+        <div className="ft__top">
+          <div className="ft__brand">
+            <span className="ft__name">{lang === "ar" ? site.brandAr : site.brand}</span>
+            <span className="ft__area">{lang === "ar" ? site.area.ar : site.area.en}</span>
+          </div>
+          <nav className="ft__nav" aria-label={t.nav.home}>
+            {links.map(([to, label]) => (
+              <Link key={to} to={to}>{label}</Link>
             ))}
-          </ul>
+          </nav>
+          <Contacts className="contacts--ft" />
         </div>
-      </div>
-
-      <div className="container footer__bottom">
-        <span>© {year} {isAr ? t.common.clinicName : t.common.clinicNameEn}. {f.rights}</span>
-        <span>{f.credit.replace("{name}", "Ansam Mohamed")}</span>
+        <div className="ft__bottom">
+          <span>{t.footer.rights}</span>
+          <a href={`tel:${site.phone.replace(/\s/g, "")}`} dir="ltr">{site.phone}</a>
+        </div>
       </div>
     </footer>
   );

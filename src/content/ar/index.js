@@ -1,26 +1,97 @@
-import { common } from "./common.js";
-import { nav } from "./nav.js";
-import { hero } from "./hero.js";
-import { services } from "./services.js";
-import { treatments } from "./treatments.js";
-import { about } from "./about.js";
-import { doctors } from "./doctors.js";
-import { testimonials } from "./testimonials.js";
-import { contact } from "./contact.js";
-import { footer } from "./footer.js";
-import { booking } from "./booking.js";
+import { site } from "../site.js";
 
 export const copy = {
-  common,
-  nav,
-  hero,
-  services,
-  treatments,
-  about,
-  doctors,
-  testimonials,
-  contact,
-  footer,
-  booking,
-  meta: {"title": "عيادة سمايل لاين للأسنان | الإسكندرية"},
+  meta: { title: "سمايل لاين — عيادة أسنان" },
+  nav: { home: "الرئيسية", treatments: "العلاج", clinic: "العيادة", reviews: "آراء", visit: "زيارتنا" },
+  ui: { book: "احجز", menu: "العلاج", more: "كل العلاج", open: "مفتوح", theme: "الوضع", lang: "English", skip: "روح للمحتوى" },
+  hero: {
+    kicker: site.area.ar,
+    title: "سمايل لاين",
+    line: "أسنان بتتعالج هنا، وبتبان.",
+    cta: "احجز معاد",
+    ctaSecond: "العلاج",
+    scroll: "انزل",
+    shots: ["الكرسي", "الإيد", "الأدوات"],
+  },
+  treatments: {
+    eyebrow: "العلاج",
+    title: "اللي بنعمله",
+    lead: "من التنظيف للزرع، كله في مكان واحد.",
+    from: "من",
+    egp: "ج.م",
+    minutes: "دقيقة",
+    open: "افتح",
+    all: "العلاج كله",
+    sections: { prevent: "وقاية", restore: "ترميم", cosmetic: "تجميل", align: "تقويم" },
+    items: {
+      hygiene: { name: "تنظيف وجير", blurb: "جلسة واحدة، وبيرجع اللون الطبيعي." },
+      whitening: { name: "تبييض", blurb: "تبييض في العيادة، مش على البيت." },
+      filling: { name: "حشو تجميلي", blurb: "حشو بلون السن، مش باين." },
+      root: { name: "علاج عصب", blurb: "بنوقف الوجع، وبنحافظ على السن." },
+      braces: { name: "تقويم", blurb: "تقويم معدني أو شفاف، بمتابعة شهرية." },
+      implant: { name: "زرع", blurb: "سن جديد مثبت في العضم." },
+      veneer: { name: "فينير", blurb: "قشور خزف رقيقة بتظبط الشكل." },
+      kids: { name: "أسنان أطفال", blurb: "زيارة هادية، وبدون خوف." },
+    },
+  },
+  compare: {
+    eyebrow: "قبل وبعد",
+    title: "اسحب، وشوف",
+    lead: "حالة تبييض، نفس الإضاءة، نفس الزاوية.",
+    before: "قبل",
+    after: "بعد",
+    hint: "اسحب الخط",
+  },
+  clinic: {
+    eyebrow: "العيادة",
+    title: "أوضة واحدة، وكل حاجة فيها",
+    lead: "تعقيم لكل أداة، وإضاءة بتفرق في الشغل.",
+    rooms: ["أوضة العلاج", "التعقيم", "الاستقبال"],
+    more: "شوف العيادة",
+  },
+  steps: {
+    eyebrow: "أول زيارة",
+    title: "تلات خطوات",
+    items: [
+      { t: "بنسأل", d: "كلام قصير عن الوجع أو الشكل." },
+      { t: "بنصوّر", d: "أشعة بانوراما في العيادة." },
+      { t: "بنشرح", d: "خطة وسعر قبل ما نبدأ." },
+    ],
+  },
+  feature: {
+    eyebrow: "الفرق",
+    title: "بنشتغل بالمجهر",
+    lead: "تفاصيل أصغر، وحشو أقل.",
+  },
+  reviews: {
+    eyebrow: "آراء",
+    title: "الناس بترجع",
+    items: [
+      { q: "كنت خايفة من العصب، وخلص في جلسة واحدة.", n: "منة" },
+      { q: "شرحوا كل خطوة وسعرها قبل ما يبدأوا.", n: "أحمد" },
+      { q: "ابني دخل عيادة الأسنان من غير عياط.", n: "سلمى" },
+    ],
+    role: "مريض",
+    all: "كل الآراء",
+  },
+  hours: { eyebrow: "المواعيد", title: site.hours.ar, lead: site.closed.ar, address: site.address.ar, call: "اتصل" },
+  faq: {
+    eyebrow: "أسئلة",
+    title: "قبل ما تيجي",
+    items: [
+      { q: "محتاج حجز قبلها؟", a: "أيوه، الحجز على واتساب." },
+      { q: "التبييض بيوجع؟", a: "حساسية خفيفة يوم أو يومين." },
+      { q: "بتقبلوا تأمين؟", a: "كلمنا، وبنقولك على طول." },
+    ],
+  },
+  cta: { title: "تعالى نتكلم", lead: "احجز على واتساب، وبنرد في نفس اليوم.", button: "احجز على واتساب" },
+  ticker: ["تنظيف", "تبييض", "حشو", "عصب", "تقويم", "زرع", "فينير", "أطفال"],
+  pages: {
+    treatments: { title: "العلاج", lead: "كل حاجة بنعملها، وسعر البداية." },
+    clinic: { title: "العيادة", lead: "الأوض، التعقيم، والاستقبال." },
+    reviews: { title: "آراء", lead: "كلام من ناس زارتنا." },
+    visit: { title: "زيارتنا", lead: "العنوان، المواعيد، والتليفون." },
+  },
+  treatment: { what: "إيه ده", steps: "الجلسة", time: "المدة", price: "يبدأ من", next: "اللي بعده", all: "كل العلاج" },
+  footer: { rights: "© 2026 سمايل لاين" },
 };

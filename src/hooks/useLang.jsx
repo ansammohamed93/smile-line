@@ -3,15 +3,13 @@ import { copy as ar } from "../content/ar/index.js";
 import { copy as en } from "../content/en/index.js";
 
 const LangContext = createContext(null);
-const STORE_KEY = "smile-line:lang";
+const STORE_KEY = "smileline:lang";
 
 export function LangProvider({ children }) {
   const [lang, setLang] = useState(() => {
     if (typeof window === "undefined") return "ar";
     return window.localStorage.getItem(STORE_KEY) || "ar";
   });
-
-  // A detail page sets its own title; null means the site's base title.
   const [pageTitle, setPageTitle] = useState(null);
 
   useEffect(() => {
@@ -24,17 +22,12 @@ export function LangProvider({ children }) {
 
   const value = useMemo(
     () => ({
-      lang,
-      dir: lang === "ar" ? "rtl" : "ltr",
-      isAr: lang === "ar",
-      t: lang === "ar" ? ar : en,
-      pageTitle,
-      setPageTitle,
+      lang, dir: lang === "ar" ? "rtl" : "ltr", isAr: lang === "ar",
+      t: lang === "ar" ? ar : en, pageTitle, setPageTitle,
       toggle: () => setLang((l) => (l === "ar" ? "en" : "ar")),
     }),
     [lang, pageTitle]
   );
-
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>;
 }
 

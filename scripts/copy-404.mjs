@@ -1,29 +1,13 @@
-// GitHub Pages serves 404.html for any unknown path, so a copy of the built
-// index.html lets the router take over on a direct hit to a sub-path. But that
-// copy is served with a 404 status, and these are real pages, so every known
-// route also gets its own directory with an index.html: Pages then answers the
-// path with a 200 and the app boots straight into the route.
+// GitHub Pages serves 404.html for unknown paths, so every real route gets a
+// folder with its own index.html and deep links answer 200.
 import { copyFileSync, mkdirSync } from "node:fs";
+import { TREATMENTS } from "../src/content/treatments.js";
 
-const routes = ["services", "about", "reviews", "testimonials", "contact"];
+const routes = ["treatments", "clinic", "reviews", "visit", ...TREATMENTS.map((t) => `treatments/${t.id}`)];
 
-// Detail routes, one directory per item. Add the slug here when a detail page
-// is added to the content file.
-const detailRoutes = [
-  "services/orthodontics",
-  "services/implants",
-  "services/whitening",
-  "services/veneers",
-  "services/root-canals",
-  "services/cleaning",
-  "services/childrens-dentistry",
-  "services/gum-treatment",
-];
-
-for (const route of [...routes, ...detailRoutes]) {
+for (const route of routes) {
   mkdirSync(`docs/${route}`, { recursive: true });
   copyFileSync("docs/index.html", `docs/${route}/index.html`);
 }
-
 copyFileSync("docs/index.html", "docs/404.html");
-console.log(`docs/404.html plus ${routes.length + detailRoutes.length} route entries written`);
+console.log(`docs/404.html plus ${routes.length} route entries written`);

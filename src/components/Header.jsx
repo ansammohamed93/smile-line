@@ -1,115 +1,55 @@
-import { Link, NavLink, useLocation } from "react-router-dom";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { Link, NavLink } from "react-router-dom";
 import { useLang } from "../hooks/useLang.jsx";
 import { useTheme } from "../hooks/useTheme.jsx";
 import { useScrolled } from "../hooks/useScrolled.js";
-import { images } from "../content/images.js";
-import "../styles/header.css";
-
-const ROUTES = [
-  ["home", "/"],
-  ["services", "/services"],
-  ["about", "/about"],
-  ["testimonials", "/reviews"],
-  ["contact", "/contact"],
-];
+import { site } from "../content/site.js";
 
 export default function Header() {
-  const { t, toggle, isAr } = useLang();
+  const { t, toggle, lang } = useLang();
   const { isDark, toggle: toggleTheme } = useTheme();
-  const scrolled = useScrolled(10);
+  const scrolled = useScrolled(30);
   const [open, setOpen] = useState(false);
-  const headerRef = useRef(null);
-  const { pathname } = useLocation();
 
-  // The menu closes on its own: a scroll, a route change, Escape, or a tap
-  // outside it. It holds no hidden step, so closing it costs nothing.
-  useEffect(() => {
-    if (!open) return;
-    const close = () => setOpen(false);
-    const onKey = (e) => {
-      if (e.key === "Escape") close();
-    };
-    const onDown = (e) => {
-      if (headerRef.current && !headerRef.current.contains(e.target)) close();
-    };
-    window.addEventListener("scroll", close, { passive: true });
-    window.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onDown);
-    return () => {
-      window.removeEventListener("scroll", close);
-      window.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onDown);
-    };
-  }, [open]);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  const links = [
+    ["/", t.nav.home],
+    ["/treatments", t.nav.treatments],
+    ["/clinic", t.nav.clinic],
+    ["/reviews", t.nav.reviews],
+    ["/visit", t.nav.visit],
+  ];
 
   return (
-    <header className={`header ${scrolled ? "is-scrolled" : ""}`} ref={headerRef}>
-      <div className="container header__inner">
-        <Link to="/" className="header__brand" onClick={() => setOpen(false)}>
-          <img src={images.logo} alt="" width="34" height="34" />
-          <span>
-            <strong>{isAr ? t.common.clinicName : t.common.clinicNameEn}</strong>
-            <small>{t.common.clinicSuffix}</small>
-          </span>
+    <header className={`hd ${scrolled ? "is-solid" : ""} ${open ? "is-open" : ""}`}>
+      <div className="hd__bar">
+        <Link className="hd__brand" to="/" onClick={() => setOpen(false)}>
+          <span className="hd__mark" aria-hidden="true" />
+          <span className="hd__name">{lang === "ar" ? site.brandAr : site.brand}</span>
         </Link>
 
-        <nav className={`header__nav ${open ? "is-open" : ""}`}>
-          {ROUTES.map(([key, to]) => (
-            <NavLink
-              key={key}
-              to={to}
-              end={to === "/"}
-              className={({ isActive }) => `header__link ${isActive ? "is-active" : ""}`}
-              onClick={() => setOpen(false)}
-            >
-              {t.nav[key]}
+        <nav className="hd__nav" aria-label={t.nav.home}>
+          {links.map(([to, label]) => (
+            <NavLink key={to} to={to} end={to === "/"} onClick={() => setOpen(false)}>
+              {label}
             </NavLink>
           ))}
-          <Link to="/contact" className="btn btn--primary header__nav-cta" onClick={() => setOpen(false)}>
-            {t.common.book}
-          </Link>
         </nav>
 
-        <div className="header__tools">
-          <button type="button" className="header__icon header__icon--lang" onClick={toggle} aria-label={t.common.langLabel}>
-            <span className="header__lang-full">{t.common.langLabel}</span>
-            <span className="header__lang-short">{isAr ? "EN" : "ع"}</span>
+        <div className="hd__tools">
+          <button className="hd__icon" onClick={toggle} aria-label={t.ui.lang}>{t.ui.lang}</button>
+          <button className="hd__icon hd__icon--theme" onClick={toggleTheme} aria-label={t.ui.theme}>
+            {isDark ? "☾" : "☀"}
           </button>
-          <button
-            type="button"
-            className="header__icon header__icon--round"
-            onClick={toggleTheme}
-            aria-label={isDark ? t.common.themeToLight : t.common.themeToDark}
-          >
-            {isDark ? (
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4.2" />
-                <path d="M12 3.2v1.6M12 19.2v1.6M3.2 12h1.6M19.2 12h1.6M5.8 5.8l1.1 1.1M17.1 17.1l1.1 1.1M18.2 5.8l-1.1 1.1M6.9 17.1l-1.1 1.1" />
-              </svg>
-            ) : (
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M20.6 14.4A8.6 8.6 0 1 1 9.6 3.4a7 7 0 0 0 11 11Z" />
-              </svg>
-            )}
-          </button>
-          <Link to="/contact" className="btn btn--primary btn--sm">
-            {t.common.book}
-          </Link>
-          <button
-            type="button"
-            className="header__burger"
-            aria-expanded={open}
-            aria-label={t.common.menu}
-            onClick={() => setOpen((o) => !o)}
-          >
-            <span /> <span /> <span />
+          <a className="btn btn--mint btn--sm hd__book" href={site.whatsapp} target="_blank" rel="noreferrer">{t.ui.book}</a>
+          <button className="hd__burger" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="menu">
+            <i /><i />
           </button>
         </div>
+      </div>
+      <div className="hd__panel">
+        {links.map(([to, label]) => (
+          <NavLink key={to} to={to} end={to === "/"} onClick={() => setOpen(false)}>{label}</NavLink>
+        ))}
       </div>
     </header>
   );
