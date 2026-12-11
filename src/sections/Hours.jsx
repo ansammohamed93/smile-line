@@ -11,7 +11,7 @@ export default function Hours() {
         <h2 className="hours__title">{c.title}</h2>
         <p className="hours__lead">{c.lead}</p>
         <p className="hours__addr">{c.address}</p>
-        <a className="btn btn--ghost btn--light" href={`tel:${site.phone.replace(/\s/g, "")}`}>{c.call}</a>
+        <a className="btn btn--ghost btn--light" href={site.contact.tel}>{c.call}</a>
       </div>
     </section>
   );

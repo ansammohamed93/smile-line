@@ -55,7 +55,7 @@ export default function Treatment() {
       </div>
 
       <div className="container dish__foot">
-        <a className="btn btn--mint" href={site.whatsapp} target="_blank" rel="noreferrer">{t.hero.cta}</a>
+        <a className="btn btn--mint" href={site.contact.whatsapp} target="_blank" rel="noreferrer">{t.hero.cta}</a>
         <Link className="morelink" to={`/treatments/${next.id}`}><i />{t.treatment.next}: {c.items[next.id].name}</Link>
       </div>
     </article>

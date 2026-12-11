@@ -23,11 +23,11 @@ export default function Visit() {
         <div className="visit__block">
           <h2>{t.hours.lead === "" ? "" : t.nav.visit}</h2>
           <p>{lang === "ar" ? site.address.ar : site.address.en}</p>
-          <a className="visit__tel" href={`tel:${site.phone.replace(/\s/g, "")}`} dir="ltr">{site.phone}</a>
+          <a className="visit__tel" href={site.contact.tel} dir="ltr">{site.contact.phone}</a>
         </div>
         <div className="visit__block">
           <h2>{t.cta.title}</h2>
-          <a className="btn btn--mint" href={site.whatsapp} target="_blank" rel="noreferrer">{t.cta.button}</a>
+          <a className="btn btn--mint" href={site.contact.whatsapp} target="_blank" rel="noreferrer">{t.cta.button}</a>
           <Contacts className="contacts--row" />
         </div>
       </div>

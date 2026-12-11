@@ -28,7 +28,7 @@ export default function Footer() {
         </div>
         <div className="ft__bottom">
           <span>{t.footer.rights}</span>
-          <a href={`tel:${site.phone.replace(/\s/g, "")}`} dir="ltr">{site.phone}</a>
+          <a href={site.contact.tel} dir="ltr">{site.contact.phone}</a>
         </div>
       </div>
     </footer>

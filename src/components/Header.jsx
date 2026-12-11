@@ -42,7 +42,7 @@ export default function Header() {
           <button className="hd__icon hd__icon--theme" onClick={toggleTheme} aria-label={t.ui.theme}>
             {isDark ? "☾" : "☀"}
           </button>
-          <a className="btn btn--mint btn--sm hd__book" href={site.whatsapp} target="_blank" rel="noreferrer">{t.ui.book}</a>
+          <a className="btn btn--mint btn--sm hd__book" href={site.contact.whatsapp} target="_blank" rel="noreferrer">{t.ui.book}</a>
           <button className="hd__burger" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="menu">
             <i /><i />
           </button>

@@ -27,7 +27,7 @@ export default function Hero() {
         </h1>
         <p className="hero__line">{h.line}</p>
         <div className="hero__actions">
-          <a className="btn btn--mint" href={site.whatsapp} target="_blank" rel="noreferrer">{h.cta}</a>
+          <a className="btn btn--mint" href={site.contact.whatsapp} target="_blank" rel="noreferrer">{h.cta}</a>
           <Link className="btn btn--ghost btn--light" to="/treatments">{h.ctaSecond}</Link>
         </div>
       </div>
