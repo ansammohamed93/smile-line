@@ -54,3 +54,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
 }
 .contacts a:hover { background: var(--mint); border-color: var(--mint); color: var(--on-mint); }
+
+/* العربي بيتقري مظبوط: مفيش letter-spacing ولا uppercase على أي نص عربي.
+   الاتنين بيفكوا وصلات الحروف، والكلمة بتتحول لأشكال منفصلة. */
+html[dir="rtl"] :where(*):not(svg):not(svg *) { letter-spacing: normal !important; text-transform: none !important; }
