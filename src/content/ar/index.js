@@ -8,7 +8,7 @@ export const copy = {
     kicker: site.area.ar,
     title: "سمايل لاين",
     line: "أسنان بتتعالج هنا، وبتبان.",
-    cta: "احجز معاد",
+    cta: "احجز ميعاد",
     ctaSecond: "العلاج",
     scroll: "انزل",
     shots: ["الكرسي", "الإيد", "الأدوات"],
