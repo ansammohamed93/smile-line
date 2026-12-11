@@ -1,7 +1,7 @@
 import Hero from "../sections/Hero.jsx";
 import Ticker from "../sections/Ticker.jsx";
 import TreatmentsRail from "../sections/TreatmentsRail.jsx";
-import Compare from "../sections/Compare.jsx";
+import SmileMap from "../sections/SmileMap.jsx";
 import ClinicStrip from "../sections/ClinicStrip.jsx";
 import Steps from "../sections/Steps.jsx";
 import Feature from "../sections/Feature.jsx";
@@ -16,7 +16,7 @@ export default function Home() {
       <Hero />
       <Ticker />
       <TreatmentsRail />
-      <Compare />
+      <SmileMap />
       <ClinicStrip />
       <Steps />
       <Feature />

@@ -38,7 +38,7 @@
 .rail__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; margin-block-end: 34px; }
 .rail__title { font-size: clamp(2rem, 4.6vw, 3.4rem); margin-block-start: 10px; }
 .rail__lead { max-width: 34ch; color: var(--muted); font-size: .98rem; }
-.rail__track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 280px); gap: 18px; padding: 4px var(--gutter) 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.rail__track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 280px); gap: 18px; padding: 4px max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))) 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .rail__track::-webkit-scrollbar { display: none; }
 .card { scroll-snap-align: start; }
 .card__link { display: grid; gap: 14px; }
@@ -50,25 +50,29 @@
 .card__blurb { color: var(--muted); font-size: .88rem; line-height: 1.6; }
 .card__price { font-size: .78rem; letter-spacing: .06em; color: var(--mint); font-weight: 600; }
 
-/* ===== قبل وبعد ===== */
-.cmp { background: var(--bg-2); }
-.cmp__head { display: grid; gap: 10px; justify-items: start; margin-block-end: 30px; }
-.cmp__title { font-size: clamp(2rem, 4.6vw, 3.4rem); }
-.cmp__lead { color: var(--muted); }
-.cmp__wrap { max-width: 1040px; margin-inline: auto; padding-inline: var(--gutter); }
-.cmp__box { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; cursor: ew-resize; touch-action: none; background: #04181b; user-select: none; }
-.cmp__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.cmp__clip { position: absolute; inset: 0; width: var(--split, 52%); overflow: hidden; }
-.cmp__clip .cmp__img { width: 100vw; max-width: none; height: 100%; }
-.cmp__tag { position: absolute; inset-block-end: 16px; padding: 6px 12px; border-radius: 999px; background: rgba(4,24,27,.6); backdrop-filter: blur(6px); color: #fff; font-size: .72rem; letter-spacing: .1em; }
-.cmp__tag--before { inset-inline-start: 16px; }
-.cmp__tag--after { inset-inline-end: 16px; }
-.cmp__line { position: absolute; inset-block: 0; inset-inline-start: var(--split, 52%); width: 2px; background: rgba(255,255,255,.9); transform: translateX(-50%); }
-.cmp__knob { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); width: 46px; height: 46px; border-radius: 50%; background: #fff; display: grid; place-items: center; grid-auto-flow: column; gap: 5px; box-shadow: 0 8px 24px -8px rgba(0,0,0,.6); }
-.cmp__knob i { width: 0; height: 0; border-block: 5px solid transparent; }
-.cmp__knob i:first-child { border-inline-end: 6px solid var(--mint); }
-.cmp__knob i:last-child { border-inline-start: 6px solid var(--mint); }
-.cmp__hint { text-align: center; font-size: .76rem; letter-spacing: .12em; color: var(--muted); margin-block-start: 12px; text-transform: uppercase; }
+/* ===== خريطة السن ===== */
+.map { background: var(--bg-2); }
+.map__head { display: grid; gap: 10px; justify-items: start; margin-block-end: 30px; }
+.map__title { font-size: clamp(2rem, 4.6vw, 3.4rem); }
+.map__lead { color: var(--muted); }
+.map__in { display: grid; grid-template-columns: 1.45fr .55fr; gap: clamp(16px, 3vw, 34px); align-items: start; }
+.map__photo { position: relative; margin: 0; overflow: hidden; border-radius: 10px; background: #04181b; }
+.map__photo { aspect-ratio: 16 / 9; }
+.map__photo img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(2.2); transform-origin: 47% 37%; }
+.map__dot { position: absolute; top: var(--y); left: var(--x); transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(4,24,27,.35); border: 1px solid rgba(255,255,255,.75); backdrop-filter: blur(2px); transition: background-color .25s var(--ease), transform .25s var(--ease); }
+.map__dot i { width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0 rgba(255,255,255,.7); animation: dotPulse 2.4s infinite var(--ease); }
+.map__dot:hover { transform: translate(-50%, -50%) scale(1.12); }
+.map__dot.is-on { background: var(--mint); border-color: var(--mint); }
+.map__dot.is-on i { background: #fff; animation: none; }
+@keyframes dotPulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.55); } 70% { box-shadow: 0 0 0 12px rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } }
+.map__panel { display: grid; gap: 10px; align-content: start; padding: clamp(18px, 2.4vw, 28px); border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.map__step { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mint); }
+.map__name { font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+.map__blurb { color: var(--muted); font-size: .92rem; }
+.map__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 6px 0 0; }
+.map__facts dt { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.map__facts dd { margin: 2px 0 0; font-family: var(--font-display); font-size: 1.05rem; }
+.map__thumb { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; margin-block-start: 4px; }
 
 /* ===== العيادة ===== */
 .strip__head { display: grid; gap: 10px; justify-items: start; margin-block-end: 34px; }
@@ -143,15 +147,17 @@
   .hero__shot--0 img { transform: scale(calc(1.12 - var(--p, 0) * .10)); }
   .hero__shot--1 img { transform: scale(calc(1.10 - clamp(0, calc((var(--p, 0) - .30) * 2.6), 1) * .08)); }
   .hero__shot--2 img { transform: scale(calc(1.10 - clamp(0, calc((var(--p, 0) - .64) * 2.6), 1) * .08)); }
-  .hero__title { font-size: clamp(2.9rem, 20vw, 6rem); }
+  .hero__title { font-size: clamp(2.4rem, 16vw, 5rem); }
+  .hero__cue { display: none; }
   .rail__track { grid-auto-columns: 74vw; }
-  .cmp__box { aspect-ratio: 4 / 3; }
   .strip__row { grid-template-columns: 1fr; }
   .strip__cell--1, .strip__cell--2 { aspect-ratio: 4 / 3; }
   .steps__list, .rev__list { grid-template-columns: 1fr; }
   .feat { grid-template-columns: 1fr; }
   .feat__media { aspect-ratio: 4 / 3; }
   .faq__in { grid-template-columns: 1fr; }
+  .map__in { grid-template-columns: 1fr; }
+  .map__panel { order: -1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero__shot--0 { opacity: 1; }

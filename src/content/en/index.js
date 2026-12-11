@@ -42,6 +42,7 @@ export const copy = {
     after: "After",
     hint: "Drag the line",
   },
+  map: { eyebrow: "Tooth map", title: "Tap where it hurts", lead: "Pick the spot, see the treatment.", pick: "Selected" },
   clinic: {
     eyebrow: "The clinic",
     title: "One room, all of it",
@@ -84,7 +85,7 @@ export const copy = {
   ticker: ["Cleaning", "Whitening", "Fillings", "Root canal", "Braces", "Implants", "Veneers", "Children"],
   pages: {
     treatments: { title: "Treatments", lead: "Everything we do, and where the price starts." },
-    clinic: { title: "The clinic", lead: "Rooms, sterilisation, reception." },
+  clinic: { title: "The clinic", lead: "Rooms, sterilisation, reception." },
     reviews: { title: "Reviews", lead: "Words from people who came." },
     visit: { title: "Visit", lead: "Address, hours, phone." },
   },
