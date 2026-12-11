@@ -7,12 +7,12 @@ import { useLang } from "../hooks/useLang.jsx";
 // السكشن المميز: صورة سن حقيقية، ودوس على النقطة اللي حوالين السن اللي بيوجعك،
 // والصفحة بتقولك العلاج وسعره.
 const DOTS = [
-  { id: "hygiene", x: 40, y: 34 },
-  { id: "filling", x: 46.6, y: 31.5 },
-  { id: "root", x: 53.2, y: 30.5 },
-  { id: "veneer", x: 59.8, y: 30.5 },
-  { id: "whitening", x: 66.4, y: 31.5 },
-  { id: "braces", x: 73, y: 34 },
+  { id: "hygiene", x: 37, y: 37 },
+  { id: "filling", x: 45, y: 35.5 },
+  { id: "root", x: 53, y: 35 },
+  { id: "veneer", x: 61, y: 35 },
+  { id: "whitening", x: 69, y: 35.5 },
+  { id: "braces", x: 76, y: 37 },
 ];
 
 export default function SmileMap() {
