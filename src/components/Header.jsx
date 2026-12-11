@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { useLang } from "../hooks/useLang.jsx";
 import { useTheme } from "../hooks/useTheme.jsx";
 import { useScrolled } from "../hooks/useScrolled.js";
@@ -9,6 +9,8 @@ export default function Header() {
   const { t, toggle, lang } = useLang();
   const { isDark, toggle: toggleTheme } = useTheme();
   const scrolled = useScrolled(30);
+  const { pathname } = useLocation();
+  const solid = scrolled || pathname !== "/";
   const [open, setOpen] = useState(false);
 
   const links = [
@@ -20,7 +22,7 @@ export default function Header() {
   ];
 
   return (
-    <header className={`hd ${scrolled ? "is-solid" : ""} ${open ? "is-open" : ""}`}>
+    <header className={`hd ${solid ? "is-solid" : ""} ${open ? "is-open" : ""}`}>
       <div className="hd__bar">
         <Link className="hd__brand" to="/" onClick={() => setOpen(false)}>
           <span className="hd__mark" aria-hidden="true" />
